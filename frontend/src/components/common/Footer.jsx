@@ -14,12 +14,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div>
-              <h3 className="font-serif text-3xl font-bold tracking-[0.14em] text-ink">
-                {settings?.brandName || 'SCRIBBILES'}
-              </h3>
-              <p className="text-xs uppercase tracking-[0.16em] text-gold-600 font-medium mt-0.5">
-                {settings?.tagline || 'From the Hands of Nature'}
-              </p>
+              <img
+                src="/logo-scribbiles.jpg"
+                alt="SCRIBBILES — From the Hands of Nature"
+                className="h-16 w-auto rounded-xl object-contain border border-gold-300 shadow-sm mb-2"
+              />
             </div>
             <p className="text-sm text-ink-muted leading-relaxed">
               Handcrafted droplet resin necklaces, bracelets, and rings inspired by the quiet beauty of nature.

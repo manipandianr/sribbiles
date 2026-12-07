@@ -1,4 +1,8 @@
+const dns = require('dns');
 const mongoose = require('mongoose');
+
+// Use public DNS for mongodb+srv:// SRV lookups on Windows networks where local DNS refuses SRV queries
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 /**
  * Connects to MongoDB using MONGODB_URI.

@@ -11,6 +11,7 @@ import InstagramGallery from '../components/home/InstagramGallery';
 import NewsletterSection from '../components/home/NewsletterSection';
 import ProductCard from '../components/common/ProductCard';
 import DropletLoader from '../components/common/DropletLoader';
+import ScrollReveal3D from '../components/common/ScrollReveal3D';
 
 function ProductRow({ id, eyebrow, title, subtitle, products, viewAllTo }) {
   if (!products.length) return null;
@@ -80,41 +81,59 @@ export default function HomePage() {
         <DropletLoader label="Loading Scribbiles collections..." />
       ) : (
         <>
-          <ProductRow
-            id="featured-collections"
-            eyebrow="Signature Artistry"
-            title="Featured Collections"
-            subtitle="Handpicked resin droplets celebrated for their luminous clarity and botanical detail."
-            products={featured}
-            viewAllTo="/shop?featured=true"
-          />
+          <ScrollReveal3D>
+            <ProductRow
+              id="featured-collections"
+              eyebrow="Signature Artistry"
+              title="Featured Collections"
+              subtitle="Handpicked resin droplets celebrated for their luminous clarity and botanical detail."
+              products={featured}
+              viewAllTo="/shop?featured=true"
+            />
+          </ScrollReveal3D>
 
-          <CategoryShowcase />
+          <ScrollReveal3D>
+            <CategoryShowcase />
+          </ScrollReveal3D>
 
-          <ProductRow
-            id="best-sellers"
-            eyebrow="Most Adored"
-            title="Best Sellers"
-            subtitle="Beloved pieces worn and gifted across India."
-            products={bestSellers}
-            viewAllTo="/shop?sort=bestseller"
-          />
+          <ScrollReveal3D>
+            <ProductRow
+              id="best-sellers"
+              eyebrow="Most Adored"
+              title="Best Sellers"
+              subtitle="Beloved pieces worn and gifted across India."
+              products={bestSellers}
+              viewAllTo="/shop?sort=bestseller"
+            />
+          </ScrollReveal3D>
 
-          <WhyScribbiles />
+          <ScrollReveal3D>
+            <WhyScribbiles />
+          </ScrollReveal3D>
 
-          <ProductRow
-            id="new-arrivals"
-            eyebrow="Fresh From the Studio"
-            title="New Arrivals"
-            subtitle="Newly cured necklaces, bracelets, and rings from Tamil Nadu."
-            products={newArrivals}
-            viewAllTo="/shop?sort=newest"
-          />
+          <ScrollReveal3D>
+            <ProductRow
+              id="new-arrivals"
+              eyebrow="Fresh From the Studio"
+              title="New Arrivals"
+              subtitle="Newly cured necklaces, bracelets, and rings from Tamil Nadu."
+              products={newArrivals}
+              viewAllTo="/shop?sort=newest"
+            />
+          </ScrollReveal3D>
 
-          <HandmadeSection />
-          <ReviewsSection reviews={reviews} />
-          <InstagramGallery />
-          <NewsletterSection />
+          <ScrollReveal3D>
+            <HandmadeSection />
+          </ScrollReveal3D>
+          <ScrollReveal3D>
+            <ReviewsSection reviews={reviews} />
+          </ScrollReveal3D>
+          <ScrollReveal3D>
+            <InstagramGallery />
+          </ScrollReveal3D>
+          <ScrollReveal3D>
+            <NewsletterSection />
+          </ScrollReveal3D>
         </>
       )}
     </div>

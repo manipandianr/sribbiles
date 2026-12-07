@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 /**
  * Interactive 3D perspective tilt wrapper with soft specular light highlight.
  */
-export default function Tilt3DCard({ children, className = '', intensity = 7 }) {
+export default function Tilt3DCard({ children, className = '', intensity = 12 }) {
   const ref = useRef(null);
   const [transform, setTransform] = useState('rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });

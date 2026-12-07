@@ -8,6 +8,7 @@ import { ToastProvider } from './components/common/ToastProvider';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import LeafCursorTrail from './components/common/LeafCursorTrail';
+import FloatingNatureLayer from './components/common/FloatingNatureLayer';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import AdminRoute from './components/common/AdminRoute';
 
@@ -51,7 +52,8 @@ function ScrollToTop() {
 
 function StorefrontLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-ivory nature-bg text-ink">
+    <div className="min-h-screen flex flex-col nature-bg text-ink">
+      <FloatingNatureLayer />
       <LeafCursorTrail />
       <Navbar />
       <main className="flex-1">

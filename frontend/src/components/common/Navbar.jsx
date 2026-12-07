@@ -47,18 +47,12 @@ export default function Navbar() {
             </button>
 
             {/* Brand Logo & Tagline */}
-            <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sage-100 via-warmwhite to-gold-200 border border-gold-300 shadow-droplet flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <span className="w-3.5 h-4.5 rounded-t-full rounded-b-[65%] bg-gradient-to-b from-sage-400 to-gold-400 inline-block shadow-inner" />
-              </div>
-              <div className="leading-tight">
-                <span className="block font-serif text-2xl sm:text-[26px] font-bold tracking-[0.14em] text-ink">
-                  {settings?.brandName || 'SCRIBBILES'}
-                </span>
-                <span className="block text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-gold-600 font-medium">
-                  {settings?.tagline || 'From the Hands of Nature'}
-                </span>
-              </div>
+            <Link to="/" className="flex items-center gap-3 group shrink-0">
+              <img
+                src="/logo-scribbiles.jpg"
+                alt="SCRIBBILES — From the Hands of Nature"
+                className="h-14 sm:h-16 w-auto rounded-xl object-contain border border-gold-300 shadow-sm group-hover:scale-105 transition-transform"
+              />
             </Link>
 
             {/* Desktop Nav Links */}
