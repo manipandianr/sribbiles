@@ -169,6 +169,35 @@ export default function AdminContentSettings() {
             </div>
           </div>
         </div>
+
+        <div className="space-y-2 pt-2 border-t border-beige/70">
+          <label className="block text-xs font-semibold text-ink-muted">
+            Hero Background Video (MP4 / WEBM)
+          </label>
+          <div className="flex flex-wrap items-center gap-3">
+            <input
+              type="text"
+              value={form.hero?.bannerVideo || ''}
+              onChange={(e) => setForm({ ...form, hero: { ...form.hero, bannerVideo: e.target.value } })}
+              placeholder="/uploads/hero/hero-bg.mp4 (leave blank for image-only hero)"
+              className="flex-1 min-w-[240px] px-3.5 py-2 rounded-xl bg-ivory border border-beige text-sm"
+            />
+            <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-50 border border-sage-200 text-sage-600 text-xs font-semibold cursor-pointer">
+              <Upload className="w-4 h-4" />
+              Upload Video (.mp4)
+              <input
+                type="file"
+                accept="video/mp4,video/webm"
+                onChange={(e) =>
+                  uploadSingle(e.target.files?.[0], (url) =>
+                    setForm({ ...form, hero: { ...form.hero, bannerVideo: url } })
+                  )
+                }
+                className="hidden"
+              />
+            </label>
+          </div>
+        </div>
       </div>
 
       {/* Contact & Social Links */}
