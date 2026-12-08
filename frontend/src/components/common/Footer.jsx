@@ -130,11 +130,16 @@ export default function Footer() {
                   </a>
                 </li>
               )}
-              {contact.phone && (
+              {(contact.whatsapp || contact.phone) && (
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-gold-500" />
-                  <a href={`tel:${contact.phone}`} className="hover:text-gold-600 transition">
-                    {contact.phone}
+                  <a
+                    href={`https://wa.me/${String(contact.whatsapp || contact.phone).replace(/\D/g, '')}?text=${encodeURIComponent('Hi SCRIBBILES, I would like to enquire about your handmade resin jewellery.')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-gold-600 transition"
+                  >
+                    {contact.phone || '+91 70104 37818'} (WhatsApp)
                   </a>
                 </li>
               )}

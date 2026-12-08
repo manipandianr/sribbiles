@@ -84,13 +84,18 @@ export default function ContactPage() {
                 </div>
               )}
 
-              {contact.phone && (
+              {(contact.whatsapp || contact.phone) && (
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-ink">Phone / WhatsApp</p>
-                    <a href={`tel:${contact.phone}`} className="hover:text-gold-600">
-                      {contact.phone}
+                    <p className="font-semibold text-ink">WhatsApp / Phone</p>
+                    <a
+                      href={`https://wa.me/${String(contact.whatsapp || contact.phone).replace(/\D/g, '')}?text=${encodeURIComponent('Hi SCRIBBILES, I would like to enquire about your handmade resin jewellery.')}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sage-600 hover:text-gold-600 underline"
+                    >
+                      {contact.phone || '+91 70104 37818'} — Message on WhatsApp
                     </a>
                   </div>
                 </div>

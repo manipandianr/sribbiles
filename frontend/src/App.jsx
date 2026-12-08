@@ -9,6 +9,7 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import LeafCursorTrail from './components/common/LeafCursorTrail';
 import FloatingNatureLayer from './components/common/FloatingNatureLayer';
+import WhatsAppButton from './components/common/WhatsAppButton';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import AdminRoute from './components/common/AdminRoute';
 
@@ -59,6 +60,7 @@ function StorefrontLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
+      <WhatsAppButton />
       <Footer />
     </div>
   );

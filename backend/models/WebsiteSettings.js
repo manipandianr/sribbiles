@@ -47,8 +47,8 @@ const websiteSettingsSchema = new mongoose.Schema(
     },
     contact: {
       email: { type: String, default: '' },
-      phone: { type: String, default: '' },
-      whatsapp: { type: String, default: '' },
+      phone: { type: String, default: '+91 70104 37818' },
+      whatsapp: { type: String, default: '917010437818' },
       location: { type: String, default: 'Tamil Nadu, India' },
       instagramUrl: { type: String, default: '' },
       facebookUrl: { type: String, default: '' },

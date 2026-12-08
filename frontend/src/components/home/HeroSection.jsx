@@ -21,7 +21,7 @@ export default function HeroSection() {
             loop
             muted
             playsInline
-            poster={resolveImageUrl(hero.bannerImage)}
+            preload="auto"
             className="w-full h-full object-cover object-[center_55%]"
           >
             <source src={resolveImageUrl(videoSrc)} type="video/mp4" />
