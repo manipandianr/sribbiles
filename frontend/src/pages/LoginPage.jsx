@@ -27,37 +27,50 @@ export default function LoginPage({ defaultTab = 'customer' }) {
   useEffect(() => {
     const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
     if (!clientId || tab !== 'customer') return;
-    if (!document.getElementById('google-gsi-script')) {
-      const s = document.createElement('script');
-      s.id = 'google-gsi-script';
-      s.src = 'https://accounts.google.com/gsi/client';
-      s.async = true;
-      s.onload = () => {
-        if (window.google?.accounts?.id) {
-          window.google.accounts.id.initialize({
-            client_id: clientId,
-            callback: async (response) => {
-              try {
-                const u = await googleLogin(response.credential);
-                addToast(`Welcome, ${u.name}!`);
-                navigate(redirectTo, { replace: true });
-              } catch (err) {
-                addToast(err.response?.data?.message || 'Google sign-in failed.', 'error');
-              }
-            },
-          });
-          const btnEl = document.getElementById('google-signin-btn');
-          if (btnEl) {
-            window.google.accounts.id.renderButton(btnEl, {
-              theme: 'outline',
-              size: 'large',
-              width: '100%',
-            });
+
+    const initAndRender = () => {
+      if (!window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: async (response) => {
+          try {
+            const u = await googleLogin(response.credential);
+            addToast(`Welcome, ${u.name}!`);
+            navigate(redirectTo, { replace: true });
+          } catch (err) {
+            addToast(err.response?.data?.message || 'Google sign-in failed.', 'error');
           }
-        }
-      };
-      document.head.appendChild(s);
+        },
+      });
+      const btnEl = document.getElementById('google-signin-btn');
+      if (btnEl) {
+        btnEl.innerHTML = '';
+        window.google.accounts.id.renderButton(btnEl, {
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          width: 320,
+        });
+      }
+    };
+
+    if (window.google?.accounts?.id) {
+      initAndRender();
+      return;
     }
+
+    const existingScript = document.getElementById('google-gsi-script');
+    if (existingScript) {
+      existingScript.addEventListener('load', initAndRender);
+      return () => existingScript.removeEventListener('load', initAndRender);
+    }
+
+    const s = document.createElement('script');
+    s.id = 'google-gsi-script';
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.onload = initAndRender;
+    document.head.appendChild(s);
   }, [tab, googleLogin, addToast, navigate, redirectTo]);
 
   const handleCustomerSubmit = async (e) => {
