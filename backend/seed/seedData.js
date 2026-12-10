@@ -477,7 +477,132 @@ async function seedIfEmpty() {
     }
   }
 
-  // 6. Seed Sample Welcome Coupon
+  // 6. Ensure Resin Earrings category & 8 HD earring products exist
+  let earCat = await Category.findOne({ slug: 'earrings' });
+  if (!earCat) {
+    earCat = await Category.create({
+      name: 'Resin Earrings',
+      slug: 'earrings',
+      description: 'Weightless, crystal-clear water-droplet and botanical resin earrings handcrafted in Tamil Nadu.',
+      image: '/uploads/samples/earring-cascade-wire.jpg',
+      displayOrder: 4,
+      isActive: true,
+    });
+  }
+  const earringSamples = [
+    {
+      name: 'Cascade Dewdrop Invisible-Wire Earrings',
+      slug: 'cascade-dewdrop-invisible-wire-earrings',
+      description: 'Delicate cascading clear water-droplet resin beads suspended along invisible strands with sterling-tone hooks.',
+      price: 749,
+      originalPrice: 949,
+      sku: 'SCR-EAR-001',
+      stock: 15,
+      images: [{ url: '/uploads/samples/earring-cascade-wire.jpg' }],
+      isFeatured: true,
+      isNewArrival: true,
+      isBestSeller: true,
+    },
+    {
+      name: 'Crimson Berry Teardrop Resin Earrings',
+      slug: 'crimson-berry-teardrop-resin-earrings',
+      description: 'Glossy translucent crimson-red resin teardrops paired with warm gold hooks for a vibrant everyday statement.',
+      price: 599,
+      originalPrice: 799,
+      sku: 'SCR-EAR-002',
+      stock: 18,
+      images: [{ url: '/uploads/samples/earring-crimson-shell.jpg' }],
+      isFeatured: false,
+      isNewArrival: true,
+      isBestSeller: false,
+    },
+    {
+      name: 'Liquid Light Sculptural Teardrop Studs',
+      slug: 'liquid-light-sculptural-teardrop-studs',
+      description: 'Sculptural crystal-clear resin teardrop studs that catch sunlight and cast luminous water-caustic reflections.',
+      price: 699,
+      originalPrice: 899,
+      sku: 'SCR-EAR-003',
+      stock: 12,
+      images: [{ url: '/uploads/samples/earring-liquid-light-studs.jpg' }],
+      isFeatured: true,
+      isNewArrival: true,
+      isBestSeller: true,
+    },
+    {
+      name: 'Crystal Raindrop Cluster Drop Earrings',
+      slug: 'crystal-raindrop-cluster-drop-earrings',
+      description: 'Multi-droplet clear resin cluster earrings with mirror-like glass clarity, lightweight for all-day wear.',
+      price: 849,
+      originalPrice: 1099,
+      sku: 'SCR-EAR-004',
+      stock: 10,
+      images: [{ url: '/uploads/samples/earring-cluster-gold-stand.jpg' }],
+      isFeatured: true,
+      isNewArrival: true,
+      isBestSeller: false,
+    },
+    {
+      name: 'Azure & Clear Twin-Droplet Earrings',
+      slug: 'azure-clear-twin-droplet-earrings',
+      description: 'Dual invisible-wire drop earrings pairing an aqua-blue resin droplet with a pure clear crystal teardrop.',
+      price: 699,
+      originalPrice: 899,
+      sku: 'SCR-EAR-005',
+      stock: 14,
+      images: [{ url: '/uploads/samples/earring-aqua-twin-drop.jpg' }],
+      isFeatured: false,
+      isNewArrival: true,
+      isBestSeller: false,
+    },
+    {
+      name: 'Minimalist Clear Dewdrop Stud Drops',
+      slug: 'minimalist-clear-dewdrop-stud-drops',
+      description: 'Airy minimalist transparent teardrop resin drops suspended from delicate crystal stud posts.',
+      price: 549,
+      originalPrice: 699,
+      sku: 'SCR-EAR-006',
+      stock: 20,
+      images: [{ url: '/uploads/samples/earring-minimalist-silk.jpg' }],
+      isFeatured: false,
+      isNewArrival: true,
+      isBestSeller: true,
+    },
+    {
+      name: 'Pure Crystal Hook Teardrop Earrings',
+      slug: 'pure-crystal-hook-teardrop-earrings',
+      description: 'Classic hand-poured clear resin teardrops on sleek sterling-silver hooks for effortless elegance.',
+      price: 599,
+      originalPrice: 749,
+      sku: 'SCR-EAR-007',
+      stock: 16,
+      images: [{ url: '/uploads/samples/earring-crystal-hook.jpg' }],
+      isFeatured: false,
+      isNewArrival: false,
+      isBestSeller: false,
+    },
+    {
+      name: 'Sky-Blue Elongated Icicle Droplet Earrings',
+      slug: 'sky-blue-elongated-icicle-droplet-earrings',
+      description: 'Slender elongated sky-blue translucent resin teardrops crafted for graceful movement.',
+      price: 649,
+      originalPrice: 849,
+      sku: 'SCR-EAR-008',
+      stock: 11,
+      images: [{ url: '/uploads/samples/earring-sky-icicle.jpg' }],
+      isFeatured: false,
+      isNewArrival: true,
+      isBestSeller: false,
+    },
+  ];
+  for (const ear of earringSamples) {
+    const exists = await Product.exists({ sku: ear.sku });
+    if (!exists) {
+      await Product.create({ ...ear, category: earCat._id, status: 'Active' });
+    }
+  }
+
+  // 7. Seed Sample Welcome Coupon
   const couponCount = await Coupon.countDocuments();
   if (couponCount === 0) {
     await Coupon.create({

@@ -67,6 +67,14 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
+  const googleLogin = async (credential) => {
+    const { data } = await api.post('/auth/google', { credential });
+    localStorage.setItem('scribbiles_token', data.token);
+    setUser(data.user);
+    await loadWishlist();
+    return data.user;
+  };
+
   const logout = () => {
     localStorage.removeItem('scribbiles_token');
     setUser(null);
@@ -95,6 +103,7 @@ export function AuthProvider({ children }) {
         login,
         adminLogin,
         register,
+        googleLogin,
         logout,
         refreshUser,
         toggleWishlist,

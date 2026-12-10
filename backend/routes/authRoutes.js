@@ -105,6 +105,46 @@ router.post('/admin-login', async (req, res, next) => {
   }
 });
 
+// POST /api/auth/google (Customer Google Sign-In)
+router.post('/google', async (req, res, next) => {
+  try {
+    const { credential } = req.body;
+    if (!credential) {
+      return res.status(400).json({ message: 'Google credential token is required.' });
+    }
+    const resp = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+    if (!resp.ok) {
+      return res.status(401).json({ message: 'Invalid Google sign-in token.' });
+    }
+    const payload = await resp.json();
+    if (process.env.GOOGLE_CLIENT_ID && payload.aud !== process.env.GOOGLE_CLIENT_ID) {
+      return res.status(401).json({ message: 'Google client ID mismatch.' });
+    }
+    const email = String(payload.email || '').toLowerCase().trim();
+    if (!email) {
+      return res.status(400).json({ message: 'Google account email not available.' });
+    }
+
+    let user = await User.findOne({ email });
+    if (!user) {
+      user = await User.create({
+        name: payload.name || email.split('@')[0],
+        email,
+        password: crypto.randomBytes(16).toString('hex'),
+        role: 'customer',
+        isActive: true,
+      });
+    }
+    if (!user.isActive) {
+      return res.status(403).json({ message: 'This account is inactive.' });
+    }
+    const token = signToken(user);
+    res.json({ token, user: sanitizeUser(user) });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // GET /api/auth/me
 router.get('/me', protect, async (req, res) => {
   res.json({ user: sanitizeUser(req.user) });

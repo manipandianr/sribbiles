@@ -1,226 +1,245 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Search, Heart, ShoppingBag, User, Menu, X, ShieldCheck } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import {
+  Search,
+  Heart,
+  ShoppingBag,
+  User,
+  ChevronDown,
+  MapPin,
+  Sparkles,
+  Gem,
+  Crown,
+  CircleDot,
+  Leaf,
+  Star,
+  Flame,
+  Gift,
+  ShieldCheck,
+} from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useSettings } from '../../context/SettingsContext';
-import SearchModal from './SearchModal';
+
+const CATEGORY_STRIP = [
+  { label: 'For You', to: '/', icon: Sparkles },
+  { label: 'All Pieces', to: '/shop', icon: Gift },
+  { label: 'Necklaces', to: '/category/necklaces', icon: Gem },
+  { label: 'Bracelets', to: '/category/bracelets', icon: CircleDot },
+  { label: 'Rings', to: '/category/rings', icon: Crown },
+  { label: 'Earrings', to: '/category/earrings', icon: Leaf },
+  { label: 'New Arrivals', to: '/shop?sort=newest', icon: Flame },
+  { label: 'Best Sellers', to: '/shop?sort=bestseller', icon: Star },
+];
 
 export default function Navbar() {
   const { user, wishlist } = useAuth();
   const { itemCount } = useCart();
   const { settings } = useSettings();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const navLinks = [
-    { label: 'Home', to: '/' },
-    { label: 'Shop', to: '/shop' },
-    { label: 'Necklaces', to: '/category/necklaces' },
-    { label: 'Bracelets', to: '/category/bracelets' },
-    { label: 'Rings', to: '/category/rings' },
-    { label: 'Earrings', to: '/category/earrings' },
-    { label: 'About Us', to: '/about' },
-    { label: 'Contact', to: '/contact' },
-  ];
+  const [searchQuery, setSearchQuery] = useState('');
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const announcement = settings?.announcementBar;
 
+  const handleSearch = (e) => {
+    e.preventDefault();
+    navigate(`/shop${searchQuery.trim() ? `?search=${encodeURIComponent(searchQuery.trim())}` : ''}`);
+  };
+
   return (
-    <>
-      <header className="sticky top-0 z-50">
-        {announcement?.enabled && announcement?.text && (
-          <div className="bg-sage-500 text-warmwhite text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide font-medium">
-            {announcement.text}
+    <header className="sticky top-0 z-50 bg-warmwhite/95 backdrop-blur-md border-b border-beige shadow-sm">
+      {/* Top Announcement & Location Strip */}
+      {announcement?.enabled && announcement?.text && (
+        <div className="bg-sage-600 text-warmwhite text-[11px] sm:text-xs py-1.5 px-4 flex flex-wrap items-center justify-between gap-2 max-w-full">
+          <span className="font-medium tracking-wide truncate">{announcement.text}</span>
+          <span className="hidden md:inline-flex items-center gap-1.5 text-sage-100 font-medium">
+            <MapPin className="w-3.5 h-3.5" />
+            Tamil Nadu • Delivering All Over India (5–7 Days)
+          </span>
+        </div>
+      )}
+
+      {/* Main Search & Utility Bar (Flipkart-inspired, SCRIBBILES luxury theme) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3 sm:gap-6">
+        {/* Logo */}
+        <Link to="/" className="shrink-0 group">
+          <img
+            src="/logo-scribbiles.jpg"
+            alt="SCRIBBILES — From the Hands of Nature"
+            className="h-11 sm:h-13 w-auto rounded-xl object-contain border border-gold-300 shadow-sm group-hover:scale-105 transition-transform"
+          />
+        </Link>
+
+        {/* Wide Inline Search Bar */}
+        <form onSubmit={handleSearch} className="flex-1 max-w-2xl">
+          <div className="relative flex items-center">
+            <Search className="w-4 h-4 text-sage-600 absolute left-3.5 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search for Necklaces, Bracelets, Rings, Earrings..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-sage-50/70 border border-sage-200 focus:border-sage-500 focus:bg-warmwhite focus:outline-none text-sm text-ink placeholder:text-ink-soft transition"
+            />
           </div>
-        )}
+        </form>
 
-        <div className="glass-ivory border-b border-beige/90 shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            {/* Mobile menu trigger */}
-            <button
-              onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-ink hover:bg-cream transition"
-              aria-label="Open menu"
+        {/* Right Actions: Login Dropdown, More Dropdown, Cart */}
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          {/* Login / Account Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setLoginOpen(true)}
+            onMouseLeave={() => setLoginOpen(false)}
+          >
+            <Link
+              to={user ? (user.role === 'admin' ? '/admin' : '/account') : '/login'}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-sage-50 text-sm font-semibold text-ink transition"
             >
-              <Menu className="w-6 h-6" />
-            </button>
-
-            {/* Brand Logo & Tagline */}
-            <Link to="/" className="flex items-center gap-3 group shrink-0">
-              <img
-                src="/logo-scribbiles.jpg"
-                alt="SCRIBBILES — From the Hands of Nature"
-                className="h-14 sm:h-16 w-auto rounded-xl object-contain border border-gold-300 shadow-sm group-hover:scale-105 transition-transform"
-              />
+              {user?.role === 'admin' ? (
+                <ShieldCheck className="w-4 h-4 text-gold-600" />
+              ) : (
+                <User className="w-4 h-4 text-sage-600" />
+              )}
+              <span className="hidden sm:inline">
+                {user ? user.name.split(' ')[0] : 'Login'}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-ink-soft" />
             </Link>
 
-            {/* Desktop Nav Links */}
-            <nav className="hidden lg:flex items-center gap-6">
-              {navLinks.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `text-sm font-medium tracking-wide transition-colors relative py-1 ${
-                      isActive ? 'text-gold-600' : 'text-ink hover:text-gold-600'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
+            {loginOpen && (
+              <div className="absolute right-0 top-full pt-1 w-56 z-50">
+                <div className="bg-warmwhite rounded-2xl border border-beige shadow-luxury p-2 space-y-1 text-sm">
+                  {user ? (
                     <>
-                      {item.label}
-                      {isActive && (
-                        <motion.span
-                          layoutId="nav-underline"
-                          className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-gold-400 rounded-full"
-                        />
+                      <Link
+                        to="/account"
+                        className="block px-3 py-2 rounded-xl hover:bg-sage-50 text-ink font-medium"
+                      >
+                        My Profile & Orders
+                      </Link>
+                      <Link
+                        to="/account?tab=wishlist"
+                        className="block px-3 py-2 rounded-xl hover:bg-sage-50 text-ink font-medium"
+                      >
+                        Wishlist ({wishlist.length})
+                      </Link>
+                      {user.role === 'admin' && (
+                        <Link
+                          to="/admin"
+                          className="block px-3 py-2 rounded-xl bg-gold-100/60 text-gold-600 font-semibold"
+                        >
+                          Admin Studio
+                        </Link>
                       )}
                     </>
+                  ) : (
+                    <>
+                      <Link
+                        to="/login"
+                        className="block px-3 py-2 rounded-xl hover:bg-sage-50 text-ink font-semibold"
+                      >
+                        Customer Login / Google
+                      </Link>
+                      <Link
+                        to="/register"
+                        className="block px-3 py-2 rounded-xl hover:bg-sage-50 text-ink-muted"
+                      >
+                        New Customer? Sign Up
+                      </Link>
+                      <Link
+                        to="/admin/login"
+                        className="block px-3 py-2 rounded-xl hover:bg-gold-100/50 text-gold-600 font-semibold border-t border-beige mt-1 pt-2"
+                      >
+                        Admin Studio Login
+                      </Link>
+                    </>
                   )}
-                </NavLink>
-              ))}
-            </nav>
-
-            {/* Utility Icons */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5">
-              <button
-                onClick={() => setSearchOpen(true)}
-                className="p-2.5 rounded-full hover:bg-cream text-ink transition"
-                aria-label="Search products"
-              >
-                <Search className="w-5 h-5" />
-              </button>
-
-              <Link
-                to={user ? '/account?tab=wishlist' : '/login'}
-                className="relative p-2.5 rounded-full hover:bg-cream text-ink transition"
-                aria-label="Wishlist"
-              >
-                <Heart className="w-5 h-5" />
-                {wishlist.length > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-gold-400 text-white text-[10px] font-semibold flex items-center justify-center">
-                    {wishlist.length}
-                  </span>
-                )}
-              </Link>
-
-              <Link
-                to="/cart"
-                className="relative p-2.5 rounded-full hover:bg-cream text-ink transition"
-                aria-label="Shopping cart"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                {itemCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-sage-500 text-white text-[10px] font-semibold flex items-center justify-center">
-                    {itemCount}
-                  </span>
-                )}
-              </Link>
-
-              <Link
-                to={user ? (user.role === 'admin' ? '/admin' : '/account') : '/login'}
-                className="p-2.5 rounded-full hover:bg-cream text-ink transition flex items-center gap-1.5"
-                aria-label="User account"
-                title={user ? 'My Account' : 'Customer & Admin Login'}
-              >
-                {user?.role === 'admin' ? (
-                  <ShieldCheck className="w-5 h-5 text-gold-600" />
-                ) : (
-                  <User className="w-5 h-5" />
-                )}
-              </Link>
-              {!user && (
-                <Link
-                  to="/admin/login"
-                  className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-gold-300 text-xs font-semibold text-gold-600 hover:bg-gold-100/60 transition"
-                >
-                  Admin
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] bg-ink/30 backdrop-blur-sm lg:hidden"
-            onClick={() => setMobileOpen(false)}
-          >
-            <motion.div
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-72 h-full bg-warmwhite p-6 flex flex-col justify-between shadow-luxury border-r border-beige"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-5 border-b border-beige">
-                  <div>
-                    <p className="font-serif text-2xl font-bold tracking-[0.14em] text-ink">SCRIBBILES</p>
-                    <p className="text-[10px] uppercase tracking-[0.14em] text-gold-600">
-                      From the Hands of Nature
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setMobileOpen(false)}
-                    className="p-1.5 rounded-full hover:bg-cream"
-                    aria-label="Close menu"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
                 </div>
-
-                <nav className="mt-6 flex flex-col gap-1">
-                  {navLinks.map((item) => (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      onClick={() => setMobileOpen(false)}
-                      className={({ isActive }) =>
-                        `px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
-                          isActive ? 'bg-sage-50 text-sage-600' : 'text-ink hover:bg-cream'
-                        }`
-                      }
-                    >
-                      {item.label}
-                    </NavLink>
-                  ))}
-                </nav>
               </div>
+            )}
+          </div>
 
-              <div className="pt-4 border-t border-beige space-y-2">
-                <Link
-                  to={user ? '/account' : '/login'}
-                  onClick={() => setMobileOpen(false)}
-                  className="block w-full py-2.5 px-4 rounded-xl bg-sage-500 text-white text-center text-sm font-medium"
-                >
-                  {user ? `My Account (${user.name.split(' ')[0]})` : 'Customer Sign In / Register'}
-                </Link>
-                {(!user || user?.role === 'admin') && (
-                  <Link
-                    to={user?.role === 'admin' ? '/admin' : '/admin/login'}
-                    onClick={() => setMobileOpen(false)}
-                    className="block w-full py-2.5 px-4 rounded-xl border border-gold-300 text-gold-600 text-center text-sm font-medium"
-                  >
-                    {user?.role === 'admin' ? 'Admin Dashboard' : 'Admin Studio Login'}
+          {/* More Dropdown */}
+          <div
+            className="relative hidden md:block"
+            onMouseEnter={() => setMoreOpen(true)}
+            onMouseLeave={() => setMoreOpen(false)}
+          >
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl hover:bg-sage-50 text-sm font-medium text-ink transition"
+            >
+              More
+              <ChevronDown className="w-3.5 h-3.5 text-ink-soft" />
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 top-full pt-1 w-48 z-50">
+                <div className="bg-warmwhite rounded-2xl border border-beige shadow-luxury p-2 space-y-1 text-sm">
+                  <Link to="/about" className="block px-3 py-2 rounded-xl hover:bg-sage-50">
+                    About Us
                   </Link>
-                )}
+                  <Link to="/contact" className="block px-3 py-2 rounded-xl hover:bg-sage-50">
+                    Contact & WhatsApp
+                  </Link>
+                  <Link to="/faq" className="block px-3 py-2 rounded-xl hover:bg-sage-50">
+                    FAQs
+                  </Link>
+                  <Link
+                    to={user ? '/account?tab=wishlist' : '/login'}
+                    className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-sage-50"
+                  >
+                    <span>Wishlist</span>
+                    <Heart className="w-3.5 h-3.5 text-rose-500" />
+                  </Link>
+                </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            )}
+          </div>
 
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
-    </>
+          {/* Cart */}
+          <Link
+            to="/cart"
+            className="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-semibold shadow-sm transition"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span className="hidden sm:inline">Cart</span>
+            {itemCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full bg-gold-400 text-white text-[11px] font-bold leading-none">
+                {itemCount}
+              </span>
+            )}
+          </Link>
+        </div>
+      </div>
+
+      {/* Bottom Icon Category Strip (Flipkart-inspired navigation adapted for SCRIBBILES) */}
+      <nav className="border-t border-beige/80 bg-warmwhite/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 overflow-x-auto py-2 no-scrollbar">
+          {CATEGORY_STRIP.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `flex flex-col items-center gap-1 min-w-[68px] px-2 py-1 rounded-xl transition shrink-0 ${
+                    isActive
+                      ? 'text-sage-600 bg-sage-50 font-semibold'
+                      : 'text-ink-muted hover:text-sage-600 hover:bg-sage-50/50'
+                  }`
+                }
+              >
+                <Icon className="w-4 h-4" />
+                <span className="text-[11px] sm:text-xs whitespace-nowrap">{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </div>
+      </nav>
+    </header>
   );
 }
