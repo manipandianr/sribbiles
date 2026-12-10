@@ -16,6 +16,7 @@ import {
   Flame,
   Gift,
   ShieldCheck,
+  LogOut,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
@@ -33,7 +34,7 @@ const CATEGORY_STRIP = [
 ];
 
 export default function Navbar() {
-  const { user, wishlist } = useAuth();
+  const { user, wishlist, logout } = useAuth();
   const { itemCount } = useCart();
   const { settings } = useSettings();
   const navigate = useNavigate();
@@ -135,6 +136,18 @@ export default function Navbar() {
                           Admin Studio
                         </Link>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          logout();
+                          setLoginOpen(false);
+                          navigate('/');
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 text-rose-600 font-medium border-t border-beige mt-1 pt-2 text-left"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        Sign Out
+                      </button>
                     </>
                   ) : (
                     <>
