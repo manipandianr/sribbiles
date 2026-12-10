@@ -64,6 +64,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/category/earrings" className="hover:text-gold-600 transition">
+                  Resin Earrings
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="hover:text-gold-600 transition">
                   Our Story & Craft
                 </Link>

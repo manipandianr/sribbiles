@@ -20,6 +20,7 @@ export default function Navbar() {
     { label: 'Necklaces', to: '/category/necklaces' },
     { label: 'Bracelets', to: '/category/bracelets' },
     { label: 'Rings', to: '/category/rings' },
+    { label: 'Earrings', to: '/category/earrings' },
     { label: 'About Us', to: '/about' },
     { label: 'Contact', to: '/contact' },
   ];

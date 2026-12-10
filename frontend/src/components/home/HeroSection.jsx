@@ -8,33 +8,18 @@ import Tilt3DCard from '../common/Tilt3DCard';
 export default function HeroSection() {
   const { settings } = useSettings();
   const hero = settings?.hero || {};
-  const videoSrc = hero.bannerVideo || '/uploads/hero/hero-bg.mp4';
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-warmwhite via-ivory to-cream border-b border-beige">
-      {/* Full-bleed HD Background (Admin-uploaded MP4 Video or Watermark-Free Cinematic Editorial) */}
+      {/* Fast-loading HD Editorial Hero Background (no heavy video buffering) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {videoSrc ? (
-          <video
-            key={videoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover object-[center_55%]"
-          >
-            <source src={resolveImageUrl(videoSrc)} type="video/mp4" />
-          </video>
-        ) : (
-          <motion.img
-            src={resolveImageUrl('/uploads/hero/hero-red-square-neck.jpg')}
-            alt="Woman wearing crimson square-neck satin gown with Scribbiles droplet jewellery"
-            animate={{ scale: [1, 1.07, 1], x: [0, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 18, ease: 'easeInOut' }}
-            className="w-full h-full object-cover object-top"
-          />
-        )}
+        <motion.img
+          src={resolveImageUrl('/uploads/hero/hero-red-square-neck.jpg')}
+          alt="Woman wearing crimson square-neck satin gown with Scribbiles droplet jewellery"
+          animate={{ scale: [1, 1.07, 1], x: [0, -10, 0] }}
+          transition={{ repeat: Infinity, duration: 18, ease: 'easeInOut' }}
+          className="w-full h-full object-cover object-top"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/20 via-transparent to-transparent" />
       </div>
 

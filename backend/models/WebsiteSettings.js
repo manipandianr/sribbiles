@@ -29,7 +29,7 @@ const websiteSettingsSchema = new mongoose.Schema(
       primaryCtaText: { type: String, default: 'Shop Now' },
       secondaryCtaText: { type: String, default: 'Explore Collection' },
       bannerImage: { type: String, default: '/uploads/samples/hero-botanical-resin-suite.jpg' },
-      bannerVideo: { type: String, default: '/uploads/hero/hero-bg.mp4' },
+      bannerVideo: { type: String, default: '' },
       accentImage: { type: String, default: '/uploads/samples/hero-layered-dewdrop-suite.jpg' },
     },
     shipping: {
