@@ -9,15 +9,15 @@ const LEAF_COLORS = ['#143320', '#1B4332', '#2D6A4F', '#40916C', '#52B788'];
 export default function FloatingNatureLayer() {
   const fallingLeaves = useMemo(
     () =>
-      Array.from({ length: 24 }).map((_, i) => ({
+      Array.from({ length: 10 }).map((_, i) => ({
         id: i,
-        left: `${3 + ((i * 4.1) % 92)}%`,
-        size: 14 + (i % 4) * 5,
+        left: `${6 + ((i * 9.3) % 88)}%`,
+        size: 14 + (i % 3) * 5,
         color: LEAF_COLORS[i % LEAF_COLORS.length],
-        duration: 7 + (i % 5) * 2.2,
-        delay: (i % 7) * 1.1,
-        sway: (i % 2 === 0 ? 1 : -1) * (25 + (i % 4) * 15),
-        rotateEnd: (i % 2 === 0 ? 1 : -1) * (260 + (i % 3) * 90),
+        duration: 8 + (i % 4) * 2.5,
+        delay: (i % 5) * 1.2,
+        sway: (i % 2 === 0 ? 1 : -1) * (22 + (i % 3) * 14),
+        rotateEnd: (i % 2 === 0 ? 1 : -1) * (220 + (i % 3) * 80),
       })),
     []
   );

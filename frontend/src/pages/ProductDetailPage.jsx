@@ -35,6 +35,8 @@ export default function ProductDetailPage() {
   const [related, setRelated] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [zoomActive, setZoomActive] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const [selectedVariant, setSelectedVariant] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -112,6 +114,7 @@ export default function ProductDetailPage() {
     if (!inStock) return;
     await addToCart(product, quantity, selectedVariant);
     addToast(`${product.name} added to your bag`);
+    navigate('/cart');
   };
 
   const handleBuyNow = async () => {
@@ -178,16 +181,38 @@ export default function ProductDetailPage() {
 
       {/* Main Product Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-        {/* Left: Image Gallery */}
+        {/* Left: Image Gallery with Interactive Close-Up Zoom + Detail Parts */}
         <div className="lg:col-span-6 space-y-4">
           <Tilt3DCard intensity={4}>
-            <div className="rounded-3xl overflow-hidden bg-cream border border-beige shadow-luxury aspect-[4/4.2] relative group">
+            <div
+              onMouseEnter={() => setZoomActive(true)}
+              onMouseLeave={() => setZoomActive(false)}
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setZoomOrigin({
+                  x: ((e.clientX - r.left) / r.width) * 100,
+                  y: ((e.clientY - r.top) / r.height) * 100,
+                });
+              }}
+              className="rounded-3xl overflow-hidden bg-cream border border-beige shadow-luxury aspect-[4/4.2] relative cursor-zoom-in"
+            >
               <img
                 src={activeImg}
                 alt={product.name}
                 onError={handleImgError}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                style={
+                  zoomActive
+                    ? {
+                        transform: 'scale(2.15)',
+                        transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                      }
+                    : undefined
+                }
+                className="w-full h-full object-cover transition-transform duration-200 ease-out"
               />
+              <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-warmwhite/90 text-[11px] font-semibold text-ink shadow-sm">
+                Move cursor to zoom closely
+              </span>
               {product.discountPercentage > 0 && (
                 <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-gold-400 text-white text-xs font-semibold shadow-sm">
                   {product.discountPercentage}% OFF
@@ -195,6 +220,33 @@ export default function ProductDetailPage() {
               )}
             </div>
           </Tilt3DCard>
+
+          {/* Close-Up Parts & Detail Crops of this Product */}
+          <div className="bg-warmwhite/90 rounded-2xl border border-beige p-3.5 space-y-2">
+            <p className="text-[11px] uppercase tracking-wider font-semibold text-sage-600">
+              Close-Up Product Parts & Detail View
+            </p>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: 'Centerpiece Zoom', pos: '50% 45%', scale: 'scale-[2.1]' },
+                { label: 'Droplet Clarity', pos: '35% 65%', scale: 'scale-[2.3]' },
+                { label: 'Chain & Finish', pos: '68% 35%', scale: 'scale-[2.0]' },
+              ].map((part) => (
+                <div key={part.label} className="space-y-1 text-center">
+                  <div className="aspect-square rounded-xl overflow-hidden border border-beige bg-cream">
+                    <img
+                      src={activeImg}
+                      alt={`${product.name} ${part.label}`}
+                      onError={handleImgError}
+                      style={{ transformOrigin: part.pos }}
+                      className={`w-full h-full object-cover ${part.scale}`}
+                    />
+                  </div>
+                  <span className="block text-[11px] font-medium text-ink-muted">{part.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {images.length > 1 && (
             <div className="flex items-center gap-3 overflow-x-auto pb-1">

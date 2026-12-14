@@ -602,6 +602,135 @@ async function seedIfEmpty() {
     }
   }
 
+  // 6b. Replace Resin Necklaces / Chains with the 14 uploaded invisible-wire droplet necklace images
+  const neckCat = await Category.findOne({ slug: 'necklaces' });
+  if (neckCat) {
+    const hasNewNecklaces = await Product.exists({ sku: 'SCR-NCK-101' });
+    if (!hasNewNecklaces) {
+      await Product.deleteMany({ category: neckCat._id });
+      const newNecklaces = [
+        ['Asymmetric Dewdrop Lariat Necklace', 999, 1299, 'SCR-NCK-101', '/uploads/samples/necklace-new-1.jpg', true, true, true],
+        ['Sunlit Beach Y-Drop Resin Necklace', 1099, 1399, 'SCR-NCK-102', '/uploads/samples/necklace-new-2.jpg', true, true, true],
+        ['Minimalist Floating Solitaire Lariat', 949, 1199, 'SCR-NCK-103', '/uploads/samples/necklace-new-3.jpg', false, true, false],
+        ['Pure Raindrop Collar Necklace', 899, 1149, 'SCR-NCK-104', '/uploads/samples/necklace-new-4.jpg', true, false, true],
+        ['Double-Strand Cascade Dew Lariat', 1149, 1449, 'SCR-NCK-105', '/uploads/samples/necklace-new-5.jpg', false, true, false],
+        ['Layered Twin-Strand Dewdrop Necklace', 1199, 1499, 'SCR-NCK-106', '/uploads/samples/necklace-new-6.jpg', true, true, true],
+        ['Bridal Waterfall Triple-Drop Necklace', 1399, 1699, 'SCR-NCK-107', '/uploads/samples/necklace-new-7.jpg', true, true, false],
+        ['Triple-Strand Clear Teardrop Lariat', 1299, 1599, 'SCR-NCK-108', '/uploads/samples/necklace-new-8.jpg', false, true, false],
+        ['Golden Hour Y-Drop Dew Necklace', 999, 1249, 'SCR-NCK-109', '/uploads/samples/necklace-new-9.jpg', false, false, true],
+        ['Ethereal Three-Line Droplet Cascade', 1349, 1649, 'SCR-NCK-110', '/uploads/samples/necklace-new-10.jpg', false, true, false],
+        ['Five-Drop Floating Teardrop Collar', 1049, 1349, 'SCR-NCK-111', '/uploads/samples/necklace-new-11.jpg', true, true, false],
+        ['Horizon Single-Teardrop Invisible Chain', 849, 1099, 'SCR-NCK-112', '/uploads/samples/necklace-new-12.jpg', false, false, true],
+        ['Diagonal Raindrop Y-Cascade Necklace', 999, 1299, 'SCR-NCK-113', '/uploads/samples/necklace-new-13.jpg', false, true, false],
+        ['Morning Mist Cluster Dewdrop Necklace', 1299, 1599, 'SCR-NCK-114', '/uploads/samples/necklace-new-14.jpg', true, true, true],
+      ];
+      await Product.insertMany(
+        newNecklaces.map(([name, price, originalPrice, sku, img, isFeatured, isNewArrival, isBestSeller]) => ({
+          name,
+          slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          description: 'Handcrafted crystal-clear droplet resin necklace suspended on an ultra-fine invisible filament.',
+          category: neckCat._id,
+          images: [{ url: img }],
+          price,
+          originalPrice,
+          sku,
+          stock: 12,
+          status: 'Active',
+          isFeatured,
+          isNewArrival,
+          isBestSeller,
+        }))
+      );
+    }
+  }
+
+  // 6c. Replace Resin Rings with the 12 uploaded ring images
+  const ringCat = await Category.findOne({ slug: 'rings' });
+  if (ringCat) {
+    const hasNewRings = await Product.exists({ sku: 'SCR-RNG-101' });
+    if (!hasNewRings) {
+      await Product.deleteMany({ category: ringCat._id });
+      const newRings = [
+        ['Gold Chain Multi-Droplet Finger Ring', 699, 899, 'SCR-RNG-101', '/uploads/samples/ring-new-1.jpg', true, true, true],
+        ['Silver Dainty Garland Dew Ring', 649, 849, 'SCR-RNG-102', '/uploads/samples/ring-new-2.jpg', true, true, true],
+        ['Minimalist Gold Solitaire Droplet Ring', 599, 799, 'SCR-RNG-103', '/uploads/samples/ring-new-3.jpg', false, true, false],
+        ['Beaded Gold Crystal Garland Ring', 749, 949, 'SCR-RNG-104', '/uploads/samples/ring-new-4.jpg', true, false, true],
+        ['Double-Finger Drape Droplet Chain Ring', 899, 1149, 'SCR-RNG-105', '/uploads/samples/ring-new-5.jpg', true, true, false],
+        ['Silver Heart & Teardrop Dew Ring', 649, 799, 'SCR-RNG-106', '/uploads/samples/ring-new-6.jpg', false, true, false],
+        ['Sculpted Wave Gold Teardrop Ring', 799, 999, 'SCR-RNG-107', '/uploads/samples/ring-new-7.jpg', true, true, true],
+        ['Twin-Band Beaded Droplet Ring Set', 849, 1099, 'SCR-RNG-108', '/uploads/samples/ring-new-8.jpg', false, true, false],
+        ['Pave Band Five-Teardrop Gold Ring', 899, 1149, 'SCR-RNG-109', '/uploads/samples/ring-new-9.jpg', true, false, true],
+        ['Silver Crystal Fringe Finger Ring', 699, 899, 'SCR-RNG-110', '/uploads/samples/ring-new-10.jpg', false, true, false],
+        ['Hand-Chain Dewdrop Ring Bracelet', 999, 1299, 'SCR-RNG-111', '/uploads/samples/ring-new-11.jpg', true, true, true],
+        ['Sparkle Mesh Lariat Finger Ring', 649, 849, 'SCR-RNG-112', '/uploads/samples/ring-new-12.jpg', false, true, false],
+      ];
+      await Product.insertMany(
+        newRings.map(([name, price, originalPrice, sku, img, isFeatured, isNewArrival, isBestSeller]) => ({
+          name,
+          slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          description: 'Handcrafted droplet ring designed for delicate sparkle and comfortable everyday wear.',
+          category: ringCat._id,
+          images: [{ url: img }],
+          price,
+          originalPrice,
+          sku,
+          stock: 15,
+          variantType: 'Ring Size',
+          variants: [{ label: 'Adjustable Free Size', priceAdjustment: 0, stock: 15 }],
+          status: 'Active',
+          isFeatured,
+          isNewArrival,
+          isBestSeller,
+        }))
+      );
+    }
+  }
+
+  // 6d. Replace Resin Bracelets with the 15 uploaded bracelet images
+  const braceCat = await Category.findOne({ slug: 'bracelets' });
+  if (braceCat) {
+    const hasNewBracelets = await Product.exists({ sku: 'SCR-BRC-101' });
+    if (!hasNewBracelets) {
+      await Product.deleteMany({ category: braceCat._id });
+      const newBracelets = [
+        ['Elm Dewdrop Invisible Wristlet', 749, 999, 'SCR-BRC-101', '/uploads/samples/bracelet-new-1.jpg', true, true, true],
+        ['Garden Mist Hand-Chain Bracelet', 899, 1149, 'SCR-BRC-102', '/uploads/samples/bracelet-new-2.jpg', true, true, true],
+        ['Meadow Dew Slave Hand-Bracelet', 899, 1149, 'SCR-BRC-103', '/uploads/samples/bracelet-new-3.jpg', false, true, false],
+        ['Minimalist Clear Bubble Wristlet', 699, 899, 'SCR-BRC-104', '/uploads/samples/bracelet-new-4.jpg', true, false, true],
+        ['Twin-Strand Crystal Dew Bracelet', 849, 1099, 'SCR-BRC-105', '/uploads/samples/bracelet-new-5.jpg', false, true, false],
+        ['Tropical Raindrop Crystal Bracelet', 799, 999, 'SCR-BRC-106', '/uploads/samples/bracelet-new-6.jpg', true, true, true],
+        ['Triple-Layer Silver Dew Bracelet', 999, 1299, 'SCR-BRC-107', '/uploads/samples/bracelet-new-7.jpg', true, true, false],
+        ['Azure Pearl Multi-Wire Bracelet', 849, 1099, 'SCR-BRC-108', '/uploads/samples/bracelet-new-8.jpg', false, true, false],
+        ['Pure Faceted Quartz Bead Bracelet', 799, 999, 'SCR-BRC-109', '/uploads/samples/bracelet-new-9.jpg', false, false, true],
+        ['Sky-Drop Dainty Silver Chain Bracelet', 749, 949, 'SCR-BRC-110', '/uploads/samples/bracelet-new-10.jpg', false, true, false],
+        ['Bridal Pearl & Dew Cluster Bracelet', 1099, 1399, 'SCR-BRC-111', '/uploads/samples/bracelet-new-11.jpg', true, true, true],
+        ['Jasmine Dewdrop Layered Bracelet', 899, 1149, 'SCR-BRC-112', '/uploads/samples/bracelet-new-12.jpg', false, true, false],
+        ['Botanical Leaf Floating Dew Wristlet', 699, 899, 'SCR-BRC-113', '/uploads/samples/bracelet-new-13.jpg', true, false, false],
+        ['Crystal Orb Stacked Trio Bracelet', 1149, 1449, 'SCR-BRC-114', '/uploads/samples/bracelet-new-14.jpg', false, true, true],
+        ['Sunlit Dewdrop Hand-Chain Suite', 949, 1199, 'SCR-BRC-115', '/uploads/samples/bracelet-new-15.jpg', true, true, false],
+      ];
+      await Product.insertMany(
+        newBracelets.map(([name, price, originalPrice, sku, img, isFeatured, isNewArrival, isBestSeller]) => ({
+          name,
+          slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          description: 'Handcrafted droplet bracelet designed for effortless shimmer and everyday botanical elegance.',
+          category: braceCat._id,
+          images: [{ url: img }],
+          price,
+          originalPrice,
+          sku,
+          stock: 14,
+          variantType: 'Wrist Fit',
+          variants: [{ label: 'Adjustable (6.5–7.5 in)', priceAdjustment: 0, stock: 14 }],
+          status: 'Active',
+          isFeatured,
+          isNewArrival,
+          isBestSeller,
+        }))
+      );
+    }
+  }
+
   // 7. Seed Sample Welcome Coupon
   const couponCount = await Coupon.countDocuments();
   if (couponCount === 0) {

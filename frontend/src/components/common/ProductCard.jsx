@@ -36,6 +36,7 @@ export default function ProductCard({ product }) {
     try {
       await addToCart(product, 1);
       addToast(`${product.name} added to bag`);
+      navigate(`/product/${product.slug || product._id}`);
     } catch (err) {
       addToast(err.response?.data?.message || 'Unable to add to bag', 'error');
     }
